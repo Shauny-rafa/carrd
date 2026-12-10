@@ -18,7 +18,7 @@ body.embedded{background:transparent;padding:0 2px 8px}body.embedded #back-home,
 <script>
 'use strict';
 // Public FormSubmit recipient address, explicitly approved by the site owner.
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = '4fe78adc44766a2218d32d4279f25955';
 const $=id=>document.getElementById(id), form=$('mail'), c=$('paper'), ctx=c.getContext('2d',{willReadFrequently:true}), ready=/^[A-Za-z0-9_-]{8,128}$/.test(FORM_ENDPOINT)||/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(FORM_ENDPOINT);
 const params=new URLSearchParams(location.search);
 if(params.get('embed')==='1')document.body.classList.add('embedded');
