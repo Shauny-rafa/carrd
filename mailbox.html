@@ -12,7 +12,7 @@
 <label for="signature">Assinatura (opcional)</label><input id="signature" name="assinatura" maxlength="60" placeholder="Anônimo" autocomplete="off">
 <div id="ask"><label for="message">Sua pergunta ou recado</label><textarea id="message" name="mensagem" maxlength="2000" required placeholder="Digite aqui..."></textarea></div>
 <div id="draw" hidden><label>Seu desenho</label><div class="tools"><label>Cor <input id="ink" type="color" value="#000000"></label><label>Pincel <input id="size" type="range" min="1" max="40" value="5"></label><button type="button" id="eraser" aria-pressed="false">Borracha</button><button type="button" id="undo" disabled>Desfazer</button><button type="button" id="clear">Limpar</button></div><canvas id="paper" width="900" height="600" aria-label="Área de desenho"></canvas><input id="attachment" name="attachment" type="file" accept="image/png" hidden disabled><button type="button" id="download" style="margin-top:8px">Salvar PNG</button><label for="comment">Recado junto ao desenho (opcional)</label><textarea id="comment" name="legenda" maxlength="1000" disabled placeholder="Algo sobre o desenho..."></textarea></div>
-<p class="caption">Não é necessário se identificar. O envio é privado para Shauny, via FormSubmit, e não aparece publicamente no Carrd. Não envie informações pessoais, ameaças ou conteúdo ofensivo.</p><button id="send" class="primary" type="submit" disabled>Enviar mensagem</button><p id="status" class="status" aria-live="polite"></p>
+<button id="send" class="primary" type="submit" disabled>Enviar mensagem</button><p id="status" class="status" aria-live="polite"></p>
 </form></div><footer>END OF TRANSMISSION</footer></main>
 <script>
 'use strict';
