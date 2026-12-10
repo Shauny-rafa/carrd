@@ -17,14 +17,14 @@ body.embedded{background:transparent;padding:0 2px 8px}body.embedded #back-home,
 </form></div><footer>END OF TRANSMISSION</footer></main>
 <script>
 'use strict';
-// Insert the public FormSubmit random endpoint identifier after recipient activation.
+// Public FormSubmit recipient address, explicitly approved by the site owner.
 const FORM_ENDPOINT = '';
-const $=id=>document.getElementById(id), form=$('mail'), c=$('paper'), ctx=c.getContext('2d',{willReadFrequently:true}), ready=/^[A-Za-z0-9_-]{8,128}$/.test(FORM_ENDPOINT);
+const $=id=>document.getElementById(id), form=$('mail'), c=$('paper'), ctx=c.getContext('2d',{willReadFrequently:true}), ready=/^[A-Za-z0-9_-]{8,128}$/.test(FORM_ENDPOINT)||/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(FORM_ENDPOINT);
 const params=new URLSearchParams(location.search);
 if(params.get('embed')==='1')document.body.classList.add('embedded');
 const sent=params.get('sent')==='1';
 $('send').disabled=!ready;if(ready)form.action='https://formsubmit.co/'+FORM_ENDPOINT;
-function idleStatus(){return sent?'Mensagem enviada! Obrigado pelo carinho.':ready?'':'Envios temporariamente indisponíveis.'}
+function idleStatus(){return sent?'Mensagem enviada! Obrigado pelo carinho.':ready?'':'Caixa de mensagens temporariamente indisponível.'}
 $('status').textContent=idleStatus();
 let mode='ask', erase=false, drawing=false, pid=null, history=[], marked=false, submitting=false;
 function white(){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}white();
@@ -41,6 +41,6 @@ $('eraser').onclick=()=>{erase=!erase;$('eraser').setAttribute('aria-pressed',St
 $('undo').onclick=()=>{const prev=history.pop();if(prev){ctx.putImageData(prev.image,0,0);marked=prev.marked}$('undo').disabled=!history.length};
 $('clear').onclick=()=>{remember();white();marked=false};$('download').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='mailbox-desenho.png';a.click()};
 function hasInk(){if(!marked)return false;const p=ctx.getImageData(0,0,c.width,c.height).data;for(let i=0;i<p.length;i+=4){if(p[i]<255||p[i+1]<255||p[i+2]<255)return true}return false}
-form.addEventListener('submit',async e=>{e.preventDefault();if(!ready||submitting)return;if(mode==='ask'&&!$('message').value.trim()){$('status').textContent='Escreva uma mensagem antes de enviar.';return}if(mode==='draw'&&!hasInk()){$('status').textContent='Faça um desenho antes de enviar.';return}submitting=true;$('send').disabled=true;$('askTab').disabled=true;$('drawTab').disabled=true;$('status').textContent='Preparando envio...';try{if(mode==='draw'){const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG indisponível');const dt=new DataTransfer();dt.items.add(new File([blob],'desenho.png',{type:'image/png'}));$('attachment').files=dt.files;if(!$('attachment').files.length)throw Error('Anexo indisponível')}HTMLFormElement.prototype.submit.call(form)}catch(err){$('status').textContent='Não foi possível preparar o envio neste navegador. Salve o PNG e tente em outro navegador.';submitting=false;$('send').disabled=false;$('askTab').disabled=false;$('drawTab').disabled=false}});
+form.addEventListener('submit',async e=>{e.preventDefault();if(!ready||submitting)return;if(mode==='ask'&&!$('message').value.trim()){$('status').textContent='Escreva uma mensagem antes de enviar.';return}if(mode==='draw'&&!hasInk()){$('status').textContent='Faça um desenho antes de enviar.';return}submitting=true;$('send').disabled=true;$('askTab').disabled=true;$('drawTab').disabled=true;$('status').textContent='Preparando envio...';try{if(mode==='draw'){$('status').textContent='Preparando imagem...';const blob=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Tempo esgotado ao preparar o PNG')),12000);try{c.toBlob(file=>{clearTimeout(timer);if(file)resolve(file);else reject(Error('PNG indisponível'))},'image/png')}catch(err){clearTimeout(timer);reject(err)}});const dt=new DataTransfer();dt.items.add(new File([blob],'desenho.png',{type:'image/png'}));$('attachment').files=dt.files;if(!$('attachment').files.length)throw Error('Anexo indisponível')}else{$('status').textContent='Abrindo envio...'}HTMLFormElement.prototype.submit.call(form)}catch(err){$('status').textContent='O navegador demorou para preparar o envio. Toque em Salvar PNG e tente novamente em outro navegador.';submitting=false;$('send').disabled=false;$('askTab').disabled=false;$('drawTab').disabled=false}});
 window.addEventListener('pageshow',()=>{submitting=false;$('send').disabled=!ready;$('askTab').disabled=false;$('drawTab').disabled=false;$('status').textContent=idleStatus()});
 </script></body></html>
