@@ -24,7 +24,7 @@ const params=new URLSearchParams(location.search);
 if(params.get('embed')==='1')document.body.classList.add('embedded');
 const sent=params.get('sent')==='1';
 $('send').disabled=!ready;if(ready)form.action='https://formsubmit.co/'+FORM_ENDPOINT;
-function idleStatus(){return sent?'Mensagem enviada! Obrigado pelo carinho.':ready?'':'Caixa de mensagens temporariamente indisponível.'}
+function idleStatus(){return sent?'Mensagem enviada!':ready?'':'Caixa de mensagens temporariamente indisponível.'}
 $('status').textContent=idleStatus();
 let mode='ask', erase=false, drawing=false, pid=null, history=[], marked=false, submitting=false;
 function white(){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}white();
